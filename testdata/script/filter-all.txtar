@@ -13,6 +13,10 @@ cmpfile amalgo.json expected.json
 -- testdir/file1.go --
 package main
 
+var event struct {
+	Type string `json:"type"`
+}
+
 func main() {}
 
 -- testdir/sub/file2.go --
@@ -49,6 +53,10 @@ SOME_ENV_VAR=value
 --- Start File: testdir/file1.go
 package main
 
+var event struct {
+	Type string `json:"type"`
+}
+
 func main() {}
 
 
@@ -78,7 +86,7 @@ func Helper() {}
     },
     {
       "path": "testdir/file1.go",
-      "content": "package main\n\nfunc main() {}\n\n"
+      "content": "package main\n\nvar event struct {\n\tType string `json:\"type\"`\n}\n\nfunc main() {}\n\n"
     },
     {
       "path": "testdir/sub/.env",
